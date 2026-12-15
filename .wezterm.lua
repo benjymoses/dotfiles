@@ -2,10 +2,10 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
 config.font = wezterm.font("FiraCode Nerd Font Propo")
-config.font_size = 14
+config.font_size = 12
 
-config.initial_cols = 175
-config.initial_rows = 75
+config.initial_cols = 120
+config.initial_rows = 50
 
 config.enable_tab_bar = true
 config.window_decorations = "RESIZE"
@@ -39,6 +39,14 @@ config.keys = {
 		key = "n",
 		mods = "SHIFT|CTRL",
 		action = wezterm.action.ToggleFullScreen,
+	},
+	-- Recover a tab left in a broken key-encoding state after an abrupt ssh
+	-- drop. Sends RIS, resetting modes, key encoding and the alternate screen.
+	-- Handled by wezterm before pane encoding, so it works when keys do not.
+	{
+		key = "e",
+		mods = "SHIFT|CTRL",
+		action = wezterm.action.ResetTerminal,
 	},
 }
 
