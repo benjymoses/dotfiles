@@ -77,6 +77,27 @@ if [ -n "$transcript" ] && [ -f "$transcript" ]; then
   fi
 fi
 
+ Ponytail mode. Its hooks write the active level to this flag and delete the
+# file on `/ponytail off`, so file-absent == off and the segment just vanishes.
+# Read it with a builtin instead of running ponytail-statusline.sh: the flag is
+# the documented interface, and this keeps the render at zero extra subprocesses.
+pony=""
+pony_flag="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.ponytail-active"
+if [ -f "$pony_flag" ]; then
+  read -r pony_mode <"$pony_flag"
+  pony_mode="${pony_mode//[[:space:]]/}"
+  case "$pony_mode" in
+    "" | full) pony="ponytail" ;;
+    # Amber for ultra only, matching ponytail's own colour choice. Every other
+    # segment here is uncoloured, so colour reads as "this one is unusual" —
+    # spending it on the default level would make it decoration instead.
+    # SGR 39 (default foreground), not SGR 0: five segments follow this one,
+    # and a full reset would drop the ambient dim styling for all of them.
+    ultra) pony=$'\033[38;5;173mponytail:ultra\033[39m' ;;
+    *) pony="ponytail:${pony_mode}" ;;
+  esac
+fi
+
 # Build the status line with separators (\u escapes expanded by printf %b)
 out=""
 
@@ -84,6 +105,9 @@ out=""
 [ -n "$branch" ] && out="${out}   ${branch}"
 [ -n "$wt_name" ] && out="${out}   ${wt_name}"
 [ -n "$model" ] && out="${out}  ✨ ${model}"
+# Sits with the model, not the telemetry: both describe how the agent is
+# behaving right now, and both hold still for the whole session.
+[ -n "$pony" ] && out="${out}  \uf0c4 ${pony}"
 [ -n "$ctx" ] && out="${out}   ${ctx}"
 [ -n "$cost_disp" ] && out="${out}  ${cost_disp}"
 
