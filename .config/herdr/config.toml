@@ -127,7 +127,7 @@ command = "worktrunk.remove"
 description = "Worktree: remove"
 
 [[keys.command]]
-key = "ctrl+space"
+key = "prefix+space"
 type = "shell"
 command = "\"$HERDR_BIN_PATH\" plugin pane open --plugin cesarferreira.herdr-palette --entrypoint picker"
 description = "Open Herdr Palette"
