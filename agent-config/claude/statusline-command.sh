@@ -77,7 +77,7 @@ if [ -n "$transcript" ] && [ -f "$transcript" ]; then
   fi
 fi
 
- Ponytail mode. Its hooks write the active level to this flag and delete the
+# Ponytail mode. Its hooks write the active level to this flag and delete the
 # file on `/ponytail off`, so file-absent == off and the segment just vanishes.
 # Read it with a builtin instead of running ponytail-statusline.sh: the flag is
 # the documented interface, and this keeps the render at zero extra subprocesses.
