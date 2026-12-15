@@ -1,3 +1,4 @@
+skip-commit-generation-prompt = true
 # worktrunk user config — applies to EVERY repository.
 #
 # Full annotated reference: run `wt config create` (regenerates an ~18KB
